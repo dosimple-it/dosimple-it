@@ -1,1217 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-IN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DoSimple - Digital Services</title>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        /* ---------- Reset & Base ---------- */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0a0808;
-            color: #e8e0d0;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        /* ---------- Animated Background ---------- */
-        .bg-animation {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -2;
-            background: radial-gradient(ellipse at center, #1a1410 0%, #0a0808 100%);
-        }
-
-        .bg-shapes {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            overflow: hidden;
-        }
-
-        .shape {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: 0.15;
-            animation: floatShape 20s infinite alternate ease-in-out;
-        }
-
-        .shape-1 {
-            width: 600px;
-            height: 600px;
-            background: #d4a854;
-            top: -20%;
-            left: -10%;
-            animation-delay: 0s;
-        }
-
-        .shape-2 {
-            width: 500px;
-            height: 500px;
-            background: #b8860b;
-            bottom: -20%;
-            right: -10%;
-            animation-delay: -7s;
-        }
-
-        .shape-3 {
-            width: 350px;
-            height: 350px;
-            background: #f0d080;
-            top: 50%;
-            left: 50%;
-            animation-delay: -14s;
-        }
-
-        @keyframes floatShape {
-            0% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(60px, -60px) scale(1.15); }
-            66% { transform: translate(-40px, 40px) scale(0.85); }
-            100% { transform: translate(30px, -30px) scale(1.1); }
-        }
-
-        /* ---------- Scrollbar ---------- */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #1a1410; }
-        ::-webkit-scrollbar-thumb { background: #d4a854; border-radius: 10px; }
-
-        /* ---------- Container ---------- */
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 20px;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* ---------- Navigation ---------- */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(212, 168, 84, 0.15);
-            flex-wrap: wrap;
-            position: sticky;
-            top: 0;
-            background: rgba(10, 8, 8, 0.92);
-            backdrop-filter: blur(12px);
-            z-index: 100;
-        }
-
-        .logo {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-        .logo-text {
-            font-size: 2rem;
-            font-weight: 800;
-            color: #f0e6d0;
-            letter-spacing: -0.5px;
-            line-height: 1;
-        }
-
-        .logo-text span {
-            color: #d4a854;
-        }
-
-        .logo-sub {
-            display: block;
-            font-size: 0.7rem;
-            font-weight: 400;
-            color: #a09080;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-top: 2px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 20px;
-            list-style: none;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .nav-links a, .nav-links .nav-link {
-            color: #b0a090;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
-            position: relative;
-            font-size: 0.9rem;
-            cursor: pointer;
-            background: none;
-            border: none;
-            font-family: inherit;
-        }
-        .nav-links a::after, .nav-links .nav-link::after {
-            content: '';
-            position: absolute;
-            bottom: -5px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: #d4a854;
-            transition: 0.3s;
-        }
-        .nav-links a:hover, .nav-links .nav-link:hover {
-            color: #f0e6d0;
-        }
-        .nav-links a:hover::after, .nav-links .nav-link:hover::after {
-            width: 100%;
-        }
-
-        /* ---------- Page System ---------- */
-        .page {
-            display: none;
-            animation: fadeInPage 0.6s ease;
-        }
-
-        .page.active {
-            display: block;
-        }
-
-        @keyframes fadeInPage {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
-
-        /* ---------- Hero Section ---------- */
-        .hero {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            min-height: 80vh;
-            padding: 40px 0;
-        }
-
-        .hero-content {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 40px;
-        }
-
-        .hero-text {
-            flex: 1 1 500px;
-        }
-
-        .hero-text .badge {
-            display: inline-block;
-            background: rgba(212, 168, 84, 0.12);
-            color: #d4a854;
-            padding: 8px 24px;
-            border-radius: 30px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            margin-bottom: 20px;
-            border: 1px solid rgba(212, 168, 84, 0.15);
-            animation: pulseBadge 3s infinite;
-            text-transform: uppercase;
-        }
-
-        @keyframes pulseBadge {
-            0% { box-shadow: 0 0 0 0 rgba(212, 168, 84, 0.2); }
-            70% { box-shadow: 0 0 0 20px rgba(212, 168, 84, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(212, 168, 84, 0); }
-        }
-
-        .hero-text h1 {
-            font-size: 4.5rem;
-            font-weight: 900;
-            line-height: 1.05;
-            margin-bottom: 20px;
-            color: #f0e6d0;
-        }
-
-        .hero-text h1 .highlight {
-            background: linear-gradient(135deg, #f0d080, #d4a854, #b8860b);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 300% 300%;
-            animation: gradientMove 5s ease infinite;
-        }
-
-        @keyframes gradientMove {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .hero-text p {
-            font-size: 1.2rem;
-            color: #b0a090;
-            max-width: 550px;
-            margin-bottom: 35px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 16px 40px;
-            border-radius: 50px;
-            font-weight: 600;
-            text-decoration: none;
-            transition: 0.4s ease;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, #d4a854, #b8860b);
-            color: #0a0808;
-            box-shadow: 0 8px 30px rgba(212, 168, 84, 0.25);
-        }
-        .btn-primary:hover {
-            transform: translateY(-5px) scale(1.03);
-            box-shadow: 0 15px 40px rgba(212, 168, 84, 0.4);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: #e8e0d0;
-            border: 2px solid #3a322a;
-        }
-        .btn-secondary:hover {
-            border-color: #d4a854;
-            background: rgba(212, 168, 84, 0.08);
-            transform: translateY(-5px);
-        }
-
-        .btn-gold {
-            background: transparent;
-            color: #d4a854;
-            border: 2px solid #d4a854;
-        }
-        .btn-gold:hover {
-            background: rgba(212, 168, 84, 0.1);
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(212, 168, 84, 0.15);
-        }
-
-        /* Hero Visual */
-        .hero-visual {
-            flex: 1 1 300px;
-            display: flex;
-            justify-content: center;
-            perspective: 800px;
-        }
-
-        .floating-card {
-            background: rgba(26, 20, 16, 0.7);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(212, 168, 84, 0.12);
-            border-radius: 30px;
-            padding: 40px 30px;
-            width: 100%;
-            max-width: 350px;
-            text-align: center;
-            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.8);
-            transform: rotateY(5deg) rotateX(5deg);
-            transition: 0.6s cubic-bezier(0.23, 1, 0.32, 1);
-            animation: floatCard 6s infinite alternate ease-in-out;
-        }
-
-        .floating-card:hover {
-            transform: rotateY(0deg) rotateX(0deg) scale(1.02);
-            border-color: #d4a854;
-        }
-
-        @keyframes floatCard {
-            0% { transform: translateY(0px) rotateY(5deg) rotateX(5deg); }
-            100% { transform: translateY(-20px) rotateY(-5deg) rotateX(-5deg); }
-        }
-
-        .floating-card .card-icon {
-            font-size: 3.5rem;
-            color: #d4a854;
-            margin-bottom: 15px;
-        }
-        .floating-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 8px;
-            color: #f0e6d0;
-        }
-        .floating-card .stats {
-            font-size: 2.2rem;
-            font-weight: 800;
-            color: #d4a854;
-        }
-        .floating-card p {
-            color: #a09080;
-        }
-
-        /* ---------- Services Section (Home) ---------- */
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            font-size: 3rem;
-            font-weight: 800;
-            margin-bottom: 15px;
-            text-align: center;
-            color: #f0e6d0;
-        }
-        .section-title .highlight {
-            background: linear-gradient(135deg, #f0d080, #d4a854);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .section-subtitle {
-            text-align: center;
-            color: #a09080;
-            max-width: 600px;
-            margin: 0 auto 60px;
-            font-size: 1.1rem;
-        }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 35px;
-        }
-
-        .service-card {
-            background: rgba(26, 20, 16, 0.5);
-            backdrop-filter: blur(8px);
-            padding: 40px 25px;
-            border-radius: 25px;
-            border: 1px solid rgba(212, 168, 84, 0.06);
-            transition: 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            text-align: center;
-            cursor: pointer;
-        }
-
-        .service-card:hover {
-            transform: translateY(-15px) scale(1.02);
-            border-color: rgba(212, 168, 84, 0.3);
-            box-shadow: 0 25px 40px -15px rgba(212, 168, 84, 0.1);
-            background: rgba(26, 20, 16, 0.8);
-        }
-
-        .service-card .icon {
-            font-size: 3rem;
-            color: #d4a854;
-            margin-bottom: 20px;
-            display: block;
-        }
-        .service-card h3 {
-            font-size: 1.4rem;
-            margin-bottom: 12px;
-            color: #f0e6d0;
-        }
-        .service-card p {
-            color: #a09080;
-            font-size: 0.95rem;
-        }
-        .service-card .learn-more {
-            display: inline-block;
-            margin-top: 15px;
-            color: #d4a854;
-            font-weight: 600;
-            font-size: 0.9rem;
-        }
-
-        /* ---------- Service Detail Pages ---------- */
-        .service-detail {
-            padding: 60px 0 80px;
-        }
-
-        .service-detail .back-link {
-            display: inline-block;
-            color: #d4a854;
-            margin-bottom: 30px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: 0.3s;
-        }
-        .service-detail .back-link:hover {
-            color: #f0e6d0;
-            transform: translateX(-5px);
-        }
-
-        .service-detail .detail-header {
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .service-detail .detail-icon {
-            font-size: 4rem;
-            color: #d4a854;
-            background: rgba(212, 168, 84, 0.08);
-            padding: 25px;
-            border-radius: 20px;
-            border: 1px solid rgba(212, 168, 84, 0.1);
-        }
-
-        .service-detail .detail-title {
-            font-size: 2.8rem;
-            font-weight: 800;
-            color: #f0e6d0;
-        }
-        .service-detail .detail-title span {
-            color: #d4a854;
-        }
-
-        .service-detail .detail-content {
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 50px;
-        }
-
-        .service-detail .detail-text p {
-            color: #b0a090;
-            font-size: 1.1rem;
-            margin-bottom: 20px;
-        }
-
-        .service-detail .detail-text ul {
-            list-style: none;
-            padding: 0;
-        }
-        .service-detail .detail-text ul li {
-            color: #b0a090;
-            padding: 10px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.04);
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .service-detail .detail-text ul li i {
-            color: #d4a854;
-            width: 20px;
-        }
-
-        .service-detail .detail-sidebar {
-            background: rgba(26, 20, 16, 0.5);
-            border-radius: 20px;
-            padding: 30px;
-            border: 1px solid rgba(212, 168, 84, 0.06);
-            height: fit-content;
-        }
-
-        .service-detail .detail-sidebar h4 {
-            color: #f0e6d0;
-            font-size: 1.3rem;
-            margin-bottom: 15px;
-        }
-        .service-detail .detail-sidebar p {
-            color: #a09080;
-            margin-bottom: 20px;
-        }
-        .service-detail .detail-sidebar .btn {
-            width: 100%;
-            text-align: center;
-        }
-
-        /* ---------- Clients Section ---------- */
-        .clients-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 30px;
-            margin-top: 20px;
-        }
-
-        .client-item {
-            background: rgba(26, 20, 16, 0.4);
-            backdrop-filter: blur(4px);
-            padding: 30px 20px;
-            border-radius: 20px;
-            text-align: center;
-            border: 1px solid rgba(212, 168, 84, 0.06);
-            transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            text-decoration: none;
-            color: inherit;
-            display: block;
-        }
-
-        .client-item:hover {
-            transform: translateY(-10px) scale(1.03);
-            border-color: rgba(212, 168, 84, 0.3);
-            box-shadow: 0 20px 40px -15px rgba(212, 168, 84, 0.1);
-            background: rgba(26, 20, 16, 0.7);
-        }
-
-        .client-item .client-icon {
-            font-size: 2.8rem;
-            margin-bottom: 12px;
-            display: block;
-            color: #d4a854;
-        }
-
-        .client-item h4 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 5px;
-            color: #f0e6d0;
-        }
-
-        .client-item p {
-            font-size: 0.85rem;
-            color: #a09080;
-            margin: 0;
-        }
-
-        /* ---------- CTA Section ---------- */
-        .cta-section {
-            background: linear-gradient(135deg, rgba(212, 168, 84, 0.06), rgba(184, 134, 11, 0.06));
-            border-radius: 40px;
-            padding: 80px 40px;
-            text-align: center;
-            border: 1px solid rgba(212, 168, 84, 0.06);
-            margin: 40px 0;
-            position: relative;
-            overflow: hidden;
-            backdrop-filter: blur(4px);
-        }
-
-        .cta-section::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: conic-gradient(from 0deg, transparent, rgba(212, 168, 84, 0.05), transparent, rgba(184, 134, 11, 0.05), transparent);
-            animation: spinBg 25s linear infinite;
-            z-index: 0;
-        }
-
-        @keyframes spinBg {
-            100% { transform: rotate(360deg); }
-        }
-
-        .cta-content {
-            position: relative;
-            z-index: 1;
-        }
-
-        .cta-content h2 {
-            font-size: 3.2rem;
-            margin-bottom: 20px;
-            color: #f0e6d0;
-        }
-        .cta-content h2 .highlight {
-            background: linear-gradient(135deg, #f0d080, #d4a854);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .cta-content p {
-            font-size: 1.2rem;
-            color: #a09080;
-            max-width: 600px;
-            margin: 0 auto 35px;
-        }
-
-        /* ---------- WhatsApp Button ---------- */
-        .whatsapp-chat {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 999;
-            width: 60px;
-            height: 60px;
-            background: linear-gradient(135deg, #25D366, #1da851);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.3);
-            text-decoration: none;
-            transition: 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            animation: pulseChat 2.5s infinite;
-        }
-
-        .whatsapp-chat i {
-            font-size: 32px;
-            color: #fff;
-        }
-
-        .whatsapp-chat:hover {
-            transform: scale(1.1) translateY(-5px);
-            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.5);
-        }
-
-        @keyframes pulseChat {
-            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.4); }
-            70% { box-shadow: 0 0 0 20px rgba(37, 211, 102, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
-        }
-
-        /* ---------- Footer ---------- */
-        .footer {
-            padding: 40px 0;
-            border-top: 1px solid rgba(212, 168, 84, 0.08);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .footer p {
-            color: #7a6a5a;
-        }
-        .footer p span {
-            color: #d4a854;
-        }
-
-        .social-links a {
-            color: #7a6a5a;
-            font-size: 1.5rem;
-            margin-left: 20px;
-            transition: 0.3s;
-            display: inline-block;
-        }
-        .social-links a:hover {
-            color: #d4a854;
-            transform: translateY(-5px) scale(1.1);
-        }
-
-        /* ---------- Responsive ---------- */
-        @media (max-width: 768px) {
-            .hero-text h1 { font-size: 3rem; }
-            .navbar { flex-direction: column; gap: 15px; }
-            .nav-links { gap: 12px; justify-content: center; }
-            .nav-links a, .nav-links .nav-link { font-size: 0.8rem; }
-            .floating-card { transform: none; }
-            .cta-content h2 { font-size: 2.2rem; }
-            .section-title { font-size: 2.2rem; }
-            .clients-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
-            .logo-text { font-size: 1.6rem; }
-            .whatsapp-chat {
-                width: 52px;
-                height: 52px;
-                bottom: 20px;
-                right: 20px;
-            }
-            .whatsapp-chat i { font-size: 26px; }
-            .service-detail .detail-content {
-                grid-template-columns: 1fr;
-            }
-            .service-detail .detail-title { font-size: 2rem; }
-            .service-detail .detail-header { flex-direction: column; text-align: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- பாதுகாப்பு: இந்த தளத்தின் ஃபைல் மட்டுமே ஓடும், வெளி script எதுவும் ஓடாது -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- Google-ல் தெரியும் தலைப்பும் விளக்கமும் -->
+<title>DoSimple | Websites, Online Stores and IT Services in Coimbatore</title>
+<meta name="description" content="DoSimple builds websites and online stores in Coimbatore from ₹9,999, and helps small businesses with SEO, social media, Amazon and Flipkart, CCTV and IT support.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="https://www.dosimple.in/">
+<link rel="me" href="https://www.instagram.com/dosimple.in/">
+<link rel="me" href="https://www.linkedin.com/company/dosimple-digital-service/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DoSimple Digital Services">
+<meta property="og:title" content="DoSimple | Websites, Online Stores and IT Services in Coimbatore">
+<meta property="og:description" content="DoSimple builds websites and online stores in Coimbatore from ₹9,999, and helps small businesses with SEO, social media, Amazon and Flipkart, CCTV and IT support.">
+<meta property="og:url" content="https://www.dosimple.in/">
+<meta property="og:image" content="https://www.dosimple.in/images/share.jpg">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6b21b">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icon-180.png">
+<link rel="preload" href="fonts/league-spartan.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": ["ProfessionalService", "LocalBusiness"], "@id": "https://www.dosimple.in/#business", "name": "DoSimple Digital Services", "alternateName": "DoSimple", "url": "https://www.dosimple.in/", "logo": "https://www.dosimple.in/images/logo.png", "image": "https://www.dosimple.in/images/share.jpg", "telephone": "+91 98401 85429", "email": "info@dosimple.in", "slogan": "Way to simple", "description": "Website development, e-commerce, digital marketing, CCTV and IT services for small businesses in Coimbatore, Tamil Nadu.", "address": {"@type": "PostalAddress", "addressLocality": "Coimbatore", "addressRegion": "Tamil Nadu", "addressCountry": "IN"}, "areaServed": [{"@type": "City", "name": "Coimbatore"}, {"@type": "State", "name": "Tamil Nadu"}], "priceRange": "₹9,999 - ₹40,000", "knowsLanguage": ["ta", "en"], "sameAs": ["https://www.instagram.com/dosimple.in/", "https://www.linkedin.com/company/dosimple-digital-service/"]}, {"@type": "WebSite", "@id": "https://www.dosimple.in/#site", "url": "https://www.dosimple.in/", "name": "DoSimple", "publisher": {"@id": "https://www.dosimple.in/#business"}, "inLanguage": "en-IN"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What does DoSimple do?", "acceptedAnswer": {"@type": "Answer", "text": "DoSimple Digital Services is a team in Coimbatore that builds websites and online stores, runs SEO, social media and ads, lists products on Amazon and Flipkart, installs CCTV, and provides cyber security, backup, computer support, startup consulting and freelancers."}}, {"@type": "Question", "name": "How much does a website cost in Coimbatore?", "acceptedAnswer": {"@type": "Answer", "text": "DoSimple websites start at ₹9,999 for one page. Basic is ₹15,000, Standard is ₹25,000 and Premium 3D is ₹35,000 to ₹40,000. The first year of domain, hosting and SSL is included. If your budget is smaller, ask for a custom quote."}}, {"@type": "Question", "name": "Do you install CCTV in Coimbatore?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We install and maintain CCTV for homes, shops, offices, warehouses and factories in and around Coimbatore, with live viewing on your phone."}}, {"@type": "Question", "name": "I do not know anything technical. Can you still help me?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You explain your business, and we explain the rest in simple Tamil or English."}}, {"@type": "Question", "name": "Do you work outside Coimbatore?", "acceptedAnswer": {"@type": "Answer", "text": "Websites, marketing and marketplace work can be done from anywhere in India. CCTV and on-site support are for Coimbatore and nearby towns."}}]}]}</script>
 </head>
 <body>
-    <!-- Background Animation -->
-    <div class="bg-animation"></div>
-    <div class="bg-shapes">
-        <div class="shape shape-1"></div>
-        <div class="shape shape-2"></div>
-        <div class="shape shape-3"></div>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<!-- ===== மேல் மெனு. எல்லா பக்கத்திலும் ஒரே மாதிரி இருக்கணும் ===== -->
+<header data-shared="header">
+  <a class="logo" href="index.html"><img src="images/logo.svg" alt="DoSimple Digital Services" width="200" height="65"></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main menu">
+    <a href="services.html">Services</a>
+    <a href="start-online-business.html">Start a business</a>
+    <a href="cctv-surveillance.html">CCTV</a>
+    <a href="plans.html">Plans</a>
+    <a href="clients.html">Clients</a>
+    <a href="about.html">About</a>
+    <a href="guide.html">Free guide</a>
+    <a class="btn small" href="contact.html">Get a quote</a>
+  </nav>
+</header>
 
-    <!-- Main Container -->
-    <div class="container">
-        <!-- Navigation -->
-        <nav class="navbar">
-            <a class="logo" onclick="showPage('home')">
-                <div>
-                    <div class="logo-text">Do<span>Simple</span></div>
-                    <span class="logo-sub">Digital Services</span>
-                </div>
-            </a>
-            <ul class="nav-links">
-                <li><a class="nav-link" onclick="showPage('home')">Home</a></li>
-                <li><a class="nav-link" onclick="showPage('services')">Services</a></li>
-                <li><a class="nav-link" onclick="showPage('clients')">Clients</a></li>
-                <li><a class="nav-link" onclick="showPage('about')">About</a></li>
-                <li><a class="nav-link" onclick="showPage('contact')">Contact</a></li>
-            </ul>
-        </nav>
+<main id="main">
+<!-- ===== முகப்பு ===== -->
+<section class="hero">
+  <div>
+    <h1>Your business, online.<br>Made simple.</h1>
+    <p class="lead">We build websites and online stores, bring customers to them and install the CCTV that protects your place. One team in Coimbatore, from the first idea onwards.</p>
+    <p class="row"><a class="btn dark" href="#enquiry">Get a free consultation</a> <a class="btn line" href="plans.html">Plans from ₹9,999</a></p>
+  </div>
+  <img src="images/hero.webp" alt="A young man working on a laptop in a bright office" width="1090" height="990" fetchpriority="high">
+</section>
 
-        <!-- ==================== HOME PAGE ==================== -->
-        <div class="page active" id="page-home">
-            <section class="hero">
-                <div class="hero-content">
-                    <div class="hero-text">
-                        <span class="badge"><i class="fas fa-bolt" style="margin-right:8px;"></i> Way to Simple</span>
-                        <h1>
-                            Digital Solutions <br>
-                            <span class="highlight">Made Simple.</span>
-                        </h1>
-                        <p>We craft innovative IT services and consulting that cut through the complexity. Based in Coimbatore, we're your partner in digital growth.</p>
-                        <div class="hero-buttons">
-                            <a class="btn btn-primary" onclick="showPage('services')"><i class="fas fa-paper-plane"></i> Our Services</a>
-                            <a class="btn btn-secondary" onclick="showPage('clients')"><i class="fas fa-users"></i> Our Clients</a>
-                        </div>
-                    </div>
-                    <div class="hero-visual">
-                        <div class="floating-card">
-                            <div class="card-icon"><i class="fas fa-crown"></i></div>
-                            <h3>Premium Services</h3>
-                            <div class="stats">2-10</div>
-                            <p>Team of experts in Coimbatore</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
+<!-- ===== யாருக்கு ===== -->
+<section class="who">
+  <h2>Which one is you?</h2>
+  <div class="tiles">
+    <a data-item href="home-business.html"><img src="images/boutique.webp" alt="Folded silk sarees with zari work and tassels" width="1343" height="752" loading="lazy"><span>I run a boutique or home store</span></a>
+    <a data-item href="food-brands.html"><img src="images/food.webp" alt="Dried red chillies in a jute sack at a market" width="1339" height="891" loading="lazy"><span>I make a food product</span></a>
+    <a data-item href="online-classes.html"><img src="images/teaching.webp" alt="A woman writing notes beside a laptop at home" width="1339" height="891" loading="lazy"><span>I teach classes</span></a>
+    <a data-item href="start-online-business.html"><img src="images/desk.webp" alt="A laptop, an open notebook and a cup on a desk" width="1191" height="897" loading="lazy"><span>I am starting part-time</span></a>
+    <a data-item href="amazon-flipkart-support.html"><img src="images/boxes.webp" alt="Rows of open cardboard boxes ready for packing" width="1339" height="891" loading="lazy"><span>I want to sell on Amazon</span></a>
+    <a data-item href="manufacturing.html"><img src="images/machine.webp" alt="A CNC milling machine cutting a metal block" width="1340" height="893" loading="lazy"><span>I run a machine shop</span></a>
+    <a data-item href="startup-consulting.html"><img src="images/consulting.webp" alt="A team smiling and pointing at a laptop during a discussion" width="1340" height="893" loading="lazy"><span>I am building a startup</span></a>
+    <a data-item href="hire-freelancers.html"><img src="images/freelancer.webp" alt="A woman working on a laptop at an office desk" width="1340" height="893" loading="lazy"><span>I need a freelancer</span></a>
+    <a data-item href="cctv-surveillance.html"><img src="images/cctv.webp" alt="Two security cameras mounted on a wall" width="1339" height="891" loading="lazy"><span>I need CCTV cameras</span></a>
+  </div>
+</section>
 
-            <!-- Services Preview -->
-            <section class="section" id="services-preview">
-                <h2 class="section-title">What We <span class="highlight">Deliver</span></h2>
-                <p class="section-subtitle">End-to-end digital services to simplify your technology landscape and accelerate growth.</p>
-                <div class="services-grid" id="home-services-grid">
-                    <!-- Will be populated by JavaScript -->
-                </div>
-                <div style="text-align:center; margin-top:40px;">
-                    <button class="btn btn-primary" onclick="showPage('services')">View All Services</button>
-                </div>
-            </section>
-        </div>
+<!-- ===== CCTV ===== -->
+<section class="cam">
+  <img src="images/cctv-factory.webp" alt="Two security cameras on a pole outside an industrial building" width="1340" height="893" loading="lazy">
+  <div>
+    <h2>CCTV for every kind of place</h2>
+    <p class="lead">Two cameras for a shop or a full system for a factory. We visit, plan, install and maintain it, and you watch it live on your phone.</p>
+    <ul class="tags"><li data-item>Homes</li><li data-item>Shops</li><li data-item>Offices</li><li data-item>Schools</li><li data-item>Apartments</li><li data-item>Warehouses</li><li data-item>Factories</li></ul>
+    <p class="row"><a class="btn" data-l="wa" data-plan="CCTV site visit" href="https://wa.me/919840185429">Ask for a site visit</a> <a class="btn line" href="cctv-surveillance.html">About our CCTV work</a></p>
+  </div>
+</section>
 
-        <!-- ==================== SERVICES LIST PAGE ==================== -->
-        <div class="page" id="page-services">
-            <section class="section">
-                <h2 class="section-title">Our <span class="highlight">Services</span></h2>
-                <p class="section-subtitle">Explore our comprehensive range of digital and IT solutions.</p>
-                <div class="services-grid" id="all-services-grid">
-                    <!-- Will be populated by JavaScript -->
-                </div>
-            </section>
-        </div>
+<!-- ===== பெயரிலிருந்து முதல் ஆர்டர் வரை ===== -->
+<section class="path">
+  <div>
+    <h2>From a name to your first paid order</h2>
+    <p>Starting a business online means seven small jobs. We do all of them, in the right order, so you do not have to find seven different people.</p>
+    <p><a class="more" href="start-online-business.html">How we help you start</a></p>
+    <p><a class="more" href="guide.html">Read the free 10-step guide</a></p>
+  </div>
+  <ol>
+    <li data-item><h3>Name and logo</h3><p>A name people can spell, with a free domain.</p></li>
+    <li data-item><h3>Domain</h3><p>Your address, bought in your name.</p></li>
+    <li data-item><h3>Hosting and SSL</h3><p>Space for the site, with a secure connection.</p></li>
+    <li data-item><h3>Business email</h3><p>info@yourbusiness.in on your phone.</p></li>
+    <li data-item><h3>Website or store</h3><p>Built around what you sell.</p></li>
+    <li data-item><h3>Payment gateway</h3><p>UPI, cards and net banking.</p></li>
+    <li data-item><h3>Google and social</h3><p>So that people can find you.</p></li>
+  </ol>
+</section>
 
-        <!-- ==================== SERVICE DETAIL PAGES ==================== -->
-        <!-- Each service detail page will be generated by JavaScript -->
+<!-- ===== சேவைகள் ===== -->
+<section class="services">
+  <h2>What we do</h2>
+  <div class="group"><div><h3>Build</h3><p>Your name, your address and a website that explains you.</p></div><ul><li data-item><a href="website-development.html"><b>Website development</b><span>Static, WordPress and 3D websites that load fast and are easy to update.</span></a></li><li data-item><a href="branding-logo.html"><b>Brand name and logo</b><span>A name, a logo and colours that people remember.</span></a></li><li data-item><a href="domain-email-hosting.html"><b>Domain, hosting and email</b><span>Your own address online and email that looks professional.</span></a></li><li data-item><a href="website-maintenance.html"><b>Website care and redesign</b><span>Updates, fixes and a fresh look for the website you have.</span></a></li></ul></div>
+  <div class="group"><div><h3>Sell</h3><p>Take orders and payments on your own store and on marketplaces.</p></div><ul><li data-item><a href="ecommerce-websites.html"><b>E-commerce websites</b><span>Online stores on WooCommerce or Shopify, with payments and orders working.</span></a></li><li data-item><a href="amazon-flipkart-support.html"><b>Amazon and Flipkart support</b><span>Seller accounts, product listings and catalogue help for marketplaces.</span></a></li></ul></div>
+  <div class="group"><div><h3>Get found</h3><p>Reach people on Google, on social media and in AI answers.</p></div><ul><li data-item><a href="seo-geo.html"><b>SEO and GEO</b><span>Show up on Google, on Maps and in AI answers.</span></a></li><li data-item><a href="social-media-marketing.html"><b>Social media marketing</b><span>Pages, posts and reels planned around your business.</span></a></li><li data-item><a href="google-facebook-ads.html"><b>Google and Facebook ads</b><span>Small, measured campaigns that bring calls and orders.</span></a></li><li data-item><a href="email-marketing.html"><b>Email marketing</b><span>Offers and updates sent to people who asked for them.</span></a></li></ul></div>
+  <div class="group"><div><h3>Protect</h3><p>Keep your place, your computers and your data safe.</p></div><ul><li data-item><a href="cctv-surveillance.html"><b>CCTV and surveillance</b><span>From a two-camera shop to a full factory.</span></a></li><li data-item><a href="cyber-security.html"><b>Cyber security</b><span>Practical protection for accounts, computers and websites.</span></a></li><li data-item><a href="system-support.html"><b>System support</b><span>Computers, printers and networks kept in working order.</span></a></li><li data-item><a href="backup-solutions.html"><b>Backup solutions</b><span>Copies of your files that you can really restore.</span></a></li></ul></div>
+  <div class="group"><div><h3>Advise</h3><p>A second opinion when you are unsure, and skilled people when you need hands.</p></div><ul><li data-item><a href="startup-consulting.html"><b>Startup consulting</b><span>Clear answers for founders, before money is spent.</span></a></li><li data-item><a href="hire-freelancers.html"><b>Hire freelancers</b><span>Skilled people for a task, a project or a few hours a week.</span></a></li></ul></div>
+</section>
 
-        <!-- ==================== CLIENTS PAGE ==================== -->
-        <div class="page" id="page-clients">
-            <section class="section">
-                <h2 class="section-title">Trusted by <span class="highlight">Our Clients</span></h2>
-                <p class="section-subtitle">We partner with a diverse range of businesses to simplify their digital journey.</p>
-                <div class="clients-grid">
-                    <a href="https://saivamanam.in" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-seedling"></i></span>
-                        <h4>Saivamanam</h4>
-                        <p>Traditional Foods</p>
-                    </a>
-                    <a href="#" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-building"></i></span>
-                        <h4>Suresh Constructions</h4>
-                        <p>Real Estate & Construction</p>
-                    </a>
-                    <a href="https://kosalai.in" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-landmark"></i></span>
-                        <h4>Kosalai</h4>
-                        <p>Heritage & Culture</p>
-                    </a>
-                    <a href="https://dhyvensolutions.in" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-laptop-code"></i></span>
-                        <h4>Dhivyen Solutions</h4>
-                        <p>IT Services</p>
-                    </a>
-                    <a href="#" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-cogs"></i></span>
-                        <h4>Vertical-Dynamics-Engineering</h4>
-                        <p>Engineering & Dynamics</p>
-                    </a>
-                    <a href="#" target="_blank" class="client-item">
-                        <span class="client-icon"><i class="fas fa-industry"></i></span>
-                        <h4>RM Industrials</h4>
-                        <p>Industrial Manufacturing</p>
-                    </a>
-                </div>
-            </section>
-        </div>
+<!-- ===== கஸ்டமர்கள் ===== -->
+<section class="clients">
+  <h2>Businesses we work with</h2>
+  <div class="work">
+    <a data-item href="https://saivamanam.in" target="_blank" rel="noopener"><img src="images/client-saivamanam.webp" alt="Home page of the Saivamanam website" width="1374" height="780" loading="lazy"><h3>Saivamanam</h3><p>Traditional foods. Online store for stone-pressed oils, sweets, health mixes and masala.</p></a>
+    <a data-item href="https://kosalai.in" target="_blank" rel="noopener"><img src="images/client-kosalai.webp" alt="Home page of the Kosalai website" width="1384" height="780" loading="lazy"><h3>Kosalai</h3><p>Livestock marketplace. A listing site for buying and selling cattle, goats, poultry and more.</p></a>
+    <a data-item href="https://www.dhyvensolutions.in" target="_blank" rel="noopener"><img src="images/client-dhyven.webp" alt="Home page of the Dhyven Solutions website" width="1374" height="780" loading="lazy"><h3>Dhyven Solutions</h3><p>Consultancy and HR. Recruitment, marketing and career services in Tamil Nadu.</p></a>
+  </div>
+  <ul class="names"><li data-item><b>Suresh Constructions</b> Real estate and construction</li><li data-item><b>Vertical Dynamics Engineering</b> Engineering</li><li data-item><b>RM Industrials</b> Industrial manufacturing</li></ul>
+</section>
 
-        <!-- ==================== ABOUT PAGE ==================== -->
-        <div class="page" id="page-about">
-            <section class="section">
-                <h2 class="section-title">About <span class="highlight">DoSimple</span></h2>
-                <div style="max-width:800px; margin:0 auto;">
-                    <p style="color:#b0a090; font-size:1.2rem; text-align:center; margin-bottom:30px;">
-                        We're a small but mighty team in Coimbatore, dedicated to making technology work for you — not the other way around.
-                    </p>
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px,1fr)); gap:30px; margin-top:40px;">
-                        <div style="background:rgba(26,20,16,0.5); padding:30px; border-radius:20px; text-align:center; border:1px solid rgba(212,168,84,0.06);">
-                            <div style="font-size:3rem; color:#d4a854; margin-bottom:10px;"><i class="fas fa-map-marker-alt"></i></div>
-                            <h4 style="color:#f0e6d0;">Location</h4>
-                            <p style="color:#a09080;">Coimbatore, Tamilnadu</p>
-                        </div>
-                        <div style="background:rgba(26,20,16,0.5); padding:30px; border-radius:20px; text-align:center; border:1px solid rgba(212,168,84,0.06);">
-                            <div style="font-size:3rem; color:#d4a854; margin-bottom:10px;"><i class="fas fa-users"></i></div>
-                            <h4 style="color:#f0e6d0;">Team Size</h4>
-                            <p style="color:#a09080;">2-10 Professionals</p>
-                        </div>
-                        <div style="background:rgba(26,20,16,0.5); padding:30px; border-radius:20px; text-align:center; border:1px solid rgba(212,168,84,0.06);">
-                            <div style="font-size:3rem; color:#d4a854; margin-bottom:10px;"><i class="fas fa-bolt"></i></div>
-                            <h4 style="color:#f0e6d0;">Motto</h4>
-                            <p style="color:#a09080;">Way to Simple</p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
+<!-- ===== விலை ===== -->
+<section class="price-sec">
+  <h2>Clear prices for websites</h2>
+  <p class="lead">Domain, hosting space, SSL, business email, Google Business Profile, basic SEO and GEO are included for the first year.</p>
+  <div class="plans">
+    <article data-item><h3>Starter</h3><p class="price">₹9,999</p><p class="meta">One page. Ready in 3 days.</p><p>For a customer who only needs to be found.</p><ul><li>One-page website</li><li>Services, photos and contact buttons</li><li>WhatsApp and call buttons</li></ul><a class="more" data-l="wa" data-plan="Starter" href="https://wa.me/919840185429">Ask about Starter</a></article>
+    <article data-item><h3>Basic</h3><p class="price">₹15,000</p><p class="meta">Up to 5 pages. Ready in 1 week.</p><p>For a shop, clinic, class or contractor.</p><ul><li>Static website with separate pages</li><li>Gallery and enquiry form</li><li>Clean design in your brand colours</li></ul><a class="more" data-l="wa" data-plan="Basic" href="https://wa.me/919840185429">Ask about Basic</a></article>
+    <article data-item><h3>Standard</h3><p class="price">₹25,000</p><p class="meta">Up to 10 pages. Ready in 8 days.</p><p>For a growing business that updates often.</p><ul><li>Dynamic or WordPress website</li><li>Change text, photos and posts yourself</li><li>Blog and project pages</li></ul><a class="more" data-l="wa" data-plan="Standard" href="https://wa.me/919840185429">Ask about Standard</a></article>
+    <article data-item><h3>Premium 3D</h3><p class="price">₹35,000 to ₹40,000</p><p class="meta">Up to 10 pages. Ready in 10 to 15 days.</p><p>For a brand that wants to be remembered.</p><ul><li>3D home page that moves with the scroll</li><li>Rich design on every page</li><li>Tuned for phones as well</li></ul><a class="more" data-l="wa" data-plan="Premium 3D" href="https://wa.me/919840185429">Ask about Premium 3D</a></article>
+  </div>
+  <p><a class="more" href="plans.html">See all plans, stores and notes</a></p>
+</section>
 
-        <!-- ==================== CONTACT PAGE ==================== -->
-        <div class="page" id="page-contact">
-            <section class="section">
-                <h2 class="section-title">Get In <span class="highlight">Touch</span></h2>
-                <p class="section-subtitle">Have a project in mind? Let's talk about how we can help simplify your digital journey.</p>
-                <div style="max-width:600px; margin:0 auto; background:rgba(26,20,16,0.5); padding:50px; border-radius:30px; border:1px solid rgba(212,168,84,0.06);">
-                    <div style="display:flex; flex-direction:column; gap:25px;">
-                        <div style="display:flex; align-items:center; gap:20px; padding:15px; background:rgba(255,255,255,0.03); border-radius:15px;">
-                            <i class="fas fa-envelope" style="font-size:1.5rem; color:#d4a854; width:40px;"></i>
-                            <div>
-                                <div style="color:#a09080; font-size:0.85rem;">Email</div>
-                                <a href="mailto:info@dosimple.in" style="color:#f0e6d0; text-decoration:none;">info@dosimple.in</a>
-                            </div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px; padding:15px; background:rgba(255,255,255,0.03); border-radius:15px;">
-                            <i class="fab fa-whatsapp" style="font-size:1.5rem; color:#25D366; width:40px;"></i>
-                            <div>
-                                <div style="color:#a09080; font-size:0.85rem;">WhatsApp</div>
-                                <a href="https://wa.me/919840185429" target="_blank" style="color:#f0e6d0; text-decoration:none;">+91 98401 85429</a>
-                            </div>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:20px; padding:15px; background:rgba(255,255,255,0.03); border-radius:15px;">
-                            <i class="fas fa-map-marker-alt" style="font-size:1.5rem; color:#d4a854; width:40px;"></i>
-                            <div>
-                                <div style="color:#a09080; font-size:0.85rem;">Location</div>
-                                <div style="color:#f0e6d0;">Coimbatore, Tamilnadu</div>
-                            </div>
-                        </div>
-                        <a href="https://wa.me/919840185429" target="_blank" class="btn btn-primary" style="text-align:center; margin-top:10px;">
-                            <i class="fab fa-whatsapp"></i> Chat with Us
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </div>
+<!-- ===== குறைந்த பட்ஜெட் ===== -->
+<section class="budget">
+  <h2>Small budget? We will still build it.</h2>
+  <div><p class="lead"><strong>Every quote can be customised.</strong> The plans are a guide, not a limit. Tell us the amount you can spend and we will tell you honestly what we can build for it.</p>
+  <p class="row"><a class="btn dark" data-l="wa" data-plan="custom budget" href="https://wa.me/919840185429">Tell us your budget</a></p></div>
+</section>
 
-        <!-- CTA Section (visible on all pages) -->
-        <div class="cta-section" id="global-cta">
-            <div class="cta-content">
-                <h2>Ready to <span class="highlight">Simplify</span> Your Digital Journey?</h2>
-                <p>We're a small but mighty team in Coimbatore, dedicated to making technology work for you — not the other way around.</p>
-                <button class="btn btn-primary" onclick="showPage('contact')"><i class="fas fa-handshake"></i> Get in Touch</button>
-            </div>
-        </div>
+<section class="faq">
+  <h2>Common questions</h2>
+  <div>
+    <details data-item open><summary>What does DoSimple do?</summary><p>DoSimple Digital Services is a team in Coimbatore that builds websites and online stores, runs SEO, social media and ads, lists products on Amazon and Flipkart, installs CCTV, and provides cyber security, backup, computer support, startup consulting and freelancers.</p></details>
+    <details data-item><summary>How much does a website cost in Coimbatore?</summary><p>DoSimple websites start at ₹9,999 for one page. Basic is ₹15,000, Standard is ₹25,000 and Premium 3D is ₹35,000 to ₹40,000. The first year of domain, hosting and SSL is included. If your budget is smaller, ask for a custom quote.</p></details>
+    <details data-item><summary>Do you install CCTV in Coimbatore?</summary><p>Yes. We install and maintain CCTV for homes, shops, offices, warehouses and factories in and around Coimbatore, with live viewing on your phone.</p></details>
+    <details data-item><summary>I do not know anything technical. Can you still help me?</summary><p>Yes. You explain your business, and we explain the rest in simple Tamil or English.</p></details>
+    <details data-item><summary>Do you work outside Coimbatore?</summary><p>Websites, marketing and marketplace work can be done from anywhere in India. CCTV and on-site support are for Coimbatore and nearby towns.</p></details>
+  </div>
+</section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <p>&copy; 2026 DoSimple Digital Services. <span>Way to Simple.</span></p>
-            <div class="social-links">
-                <a href="https://www.linkedin.com/company/dosimple-digital-service/" target="_blank" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://www.instagram.com/dosimple.in/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="mailto:info@dosimple.in" aria-label="Email"><i class="fas fa-envelope"></i></a>
-            </div>
-        </footer>
-    </div>
+<!-- ===== Instagram, LinkedIn ===== -->
+<section class="follow">
+  <h2>Follow DoSimple</h2>
+  <a data-item href="https://www.instagram.com/dosimple.in/" target="_blank" rel="me noopener"><b>Instagram</b><span>@dosimple.in</span></a>
+  <a data-item href="https://www.linkedin.com/company/dosimple-digital-service/" target="_blank" rel="me noopener"><b>LinkedIn</b><span>DoSimple Digital Service</span></a>
+</section>
 
-    <!-- WhatsApp Button -->
-    <a href="https://wa.me/919840185429" target="_blank" class="whatsapp-chat" aria-label="Chat on WhatsApp">
-        <i class="fab fa-whatsapp"></i>
-    </a>
+<!-- ===== என்கொயரி ===== -->
+<section class="cta" id="enquiry">
+  <img src="images/coimbatore.webp" alt="Misty fields and hills near Coimbatore at sunrise" width="1339" height="891" loading="lazy">
+  <div>
+    <h2>Ask us for a price or an opinion</h2>
+    <p>Write in Tamil or English. The first talk is free, and you are not tied to anything.</p>
+    <ol class="next"><li data-item>You tell us about your business.</li><li data-item>We ask a few questions and suggest what fits.</li><li data-item>You get a written price before any work starts.</li></ol>
+    <p class="big"><a data-l="tel" data-d="phone" href="tel:+919840185429">+91 98401 85429</a></p>
+  </div>
+  <!-- இந்த ஃபார்ம் WhatsApp அல்லது email-ஐ திறக்கும். server எதுவும் வேண்டாம் -->
+  <form id="ask">
+    <label for="f-name">Your name</label><input id="f-name" autocomplete="name" maxlength="80" required>
+    <label for="f-need">What do you need?</label><select id="f-need"><option selected>Not sure yet, please guide me</option><option>Website development</option><option>E-commerce websites</option><option>Amazon and Flipkart support</option><option>SEO and GEO</option><option>Social media marketing</option><option>Google and Facebook ads</option><option>Email marketing</option><option>Brand name and logo</option><option>Domain, hosting and email</option><option>CCTV and surveillance</option><option>Cyber security</option><option>System support</option><option>Backup solutions</option><option>Start an online business</option><option>Online classes and tutors</option><option>Boutiques and home stores</option><option>Food and home-made products</option><option>Startup consulting</option><option>Hire freelancers</option><option>Website care and redesign</option><option>Machine shops and job work</option></select>
+    <label for="f-msg">Tell us about your business</label><textarea id="f-msg" rows="3" maxlength="800"></textarea>
+    <p class="row"><a class="btn" id="send" data-l="wa" href="https://wa.me/919840185429" target="_blank" rel="noopener">Send on WhatsApp</a> <a class="btn line" id="mail" data-l="mail" href="mailto:info@dosimple.in">Send by email</a></p>
+    <p class="fine">Your details open in your own WhatsApp or email. This website does not store them.</p>
+  </form>
+</section>
+</main>
 
-    <!-- ==================== JAVASCRIPT ==================== -->
-    <script>
-        // ----- Service Data -----
-        const services = [
-            {
-                id: 'web-development',
-                icon: 'fa-code',
-                title: 'Website Development',
-                shortDesc: 'Custom-built, responsive websites that are visually appealing and user-friendly.',
-                fullDesc: `We create custom-built, responsive websites that are visually appealing, user-friendly, and optimized for search engines. Our development process focuses on delivering high-performance websites that provide an exceptional user experience across all devices.`,
-                features: [
-                    'Custom design and development',
-                    'Responsive for all devices',
-                    'SEO-optimized code',
-                    'Fast loading and high performance',
-                    'Content Management System integration'
-                ]
-            },
-            {
-                id: 'seo',
-                icon: 'fa-chart-line',
-                title: 'Search Engine Optimization',
-                shortDesc: 'Implement strategies to improve your website\'s visibility and ranking.',
-                fullDesc: `Our SEO services help your business get found online. We implement proven strategies to improve your website's visibility in search engine results, driving more organic traffic and potential customers to your site.`,
-                features: [
-                    'Keyword research and analysis',
-                    'On-page and off-page optimization',
-                    'Content strategy development',
-                    'Technical SEO audits',
-                    'Monthly performance reporting'
-                ]
-            },
-            {
-                id: 'social-media',
-                icon: 'fa-bullhorn',
-                title: 'Social Media Marketing',
-                shortDesc: 'Grow your online presence and engage with audiences across social platforms.',
-                fullDesc: `We help you build a strong social media presence across all major platforms. From content creation to community management, we develop strategies that engage your audience, build brand awareness, and drive meaningful results.`,
-                features: [
-                    'Platform-specific content strategies',
-                    'Community management and engagement',
-                    'Influencer partnerships',
-                    'Social media advertising',
-                    'Analytics and reporting'
-                ]
-            },
-            {
-                id: 'google-ads',
-                icon: 'fa-ad',
-                title: 'Google & Facebook Ads',
-                shortDesc: 'Maximize ad performance with targeted campaigns and budget optimization.',
-                fullDesc: `We manage and optimize your Google and Facebook ad campaigns to maximize ROI. From keyword research to A/B testing, we ensure your advertising budget is spent effectively to reach the right audience and convert them into customers.`,
-                features: [
-                    'Campaign strategy and setup',
-                    'Keyword and audience targeting',
-                    'Ad creative development',
-                    'A/B testing and optimization',
-                    'Budget management and ROI tracking'
-                ]
-            },
-            {
-                id: 'email-marketing',
-                icon: 'fa-envelope',
-                title: 'Email Marketing',
-                shortDesc: 'Engaging email campaigns personalized to resonate with your audience.',
-                fullDesc: `Our email marketing services help you build meaningful connections with your audience. We create engaging campaigns that nurture leads, drive conversions, and build long-term customer relationships through personalized content.`,
-                features: [
-                    'Email campaign strategy',
-                    'Template design and development',
-                    'List segmentation and personalization',
-                    'A/B testing and optimization',
-                    'Analytics and reporting'
-                ]
-            },
-            {
-                id: 'ecommerce',
-                icon: 'fa-shopping-cart',
-                title: 'E-commerce Development',
-                shortDesc: 'Secure and scalable E-commerce platforms to grow your online store.',
-                fullDesc: `We build secure, scalable, and feature-rich E-commerce platforms that help you sell online with confidence. From product management to payment integration, we create seamless shopping experiences that convert visitors into customers.`,
-                features: [
-                    'Custom E-commerce development',
-                    'Secure payment gateway integration',
-                    'Product and inventory management',
-                    'Mobile-optimized shopping experience',
-                    'Analytics and reporting'
-                ]
-            },
-            {
-                id: 'cctv',
-                icon: 'fa-video',
-                title: 'CCTV & Surveillance',
-                shortDesc: 'Complete security camera solutions for monitoring and protecting your premises.',
-                fullDesc: `We provide complete security camera solutions for monitoring and protecting your business premises. Our CCTV systems are designed to give you peace of mind with 24/7 surveillance, remote access, and high-quality video recording.`,
-                features: [
-                    'HD security camera installation',
-                    'Remote monitoring capabilities',
-                    '24/7 video recording',
-                    'Motion detection and alerts',
-                    'System maintenance and support'
-                ]
-            },
-            {
-                id: 'system-support',
-                icon: 'fa-headset',
-                title: 'System Support',
-                shortDesc: 'Professional IT support and helpdesk services to keep your systems running.',
-                fullDesc: `Our professional IT support and helpdesk services keep your systems running smoothly. We provide timely, reliable support to resolve technical issues quickly, ensuring minimal disruption to your business operations.`,
-                features: [
-                    'Helpdesk and technical support',
-                    'Hardware and software troubleshooting',
-                    'System maintenance and updates',
-                    'Network support',
-                    'On-site and remote support'
-                ]
-            },
-            {
-                id: 'cyber-security',
-                icon: 'fa-shield-alt',
-                title: 'Cyber Security',
-                shortDesc: 'Protect your business from digital threats with comprehensive security solutions.',
-                fullDesc: `We protect your business from digital threats with comprehensive security solutions. From vulnerability assessments to security monitoring, we implement best practices to safeguard your data and systems from cyber attacks.`,
-                features: [
-                    'Security assessments and audits',
-                    'Firewall and antivirus setup',
-                    'Data protection and encryption',
-                    'Security monitoring and alerts',
-                    'Employee security training'
-                ]
-            },
-            {
-                id: 'domain-email',
-                icon: 'fa-globe',
-                title: 'Domain & Email',
-                shortDesc: 'Professional domain registration and business email hosting services.',
-                fullDesc: `We provide professional domain registration and business email hosting to establish your online identity. Get a custom domain name and professional email addresses that build trust and credibility with your customers.`,
-                features: [
-                    'Domain registration and management',
-                    'Professional business email hosting',
-                    'Email setup and configuration',
-                    'Domain transfer services',
-                    'DNS management'
-                ]
-            },
-            {
-                id: 'backup-solutions',
-                icon: 'fa-database',
-                title: 'Backup Solutions',
-                shortDesc: 'Reliable data backup and recovery services to protect your business from data loss.',
-                fullDesc: `Our reliable data backup and recovery services protect your business from data loss. We implement automated backup solutions that ensure your critical data is safe, secure, and quickly recoverable in case of any emergency.`,
-                features: [
-                    'Automated data backup',
-                    'Cloud and local backup solutions',
-                    'Disaster recovery planning',
-                    'Data encryption and security',
-                    'Regular backup testing'
-                ]
-            }
-        ];
-
-        // ----- Render Functions -----
-        function renderServiceCard(service, index) {
-            return `
-                <div class="service-card" onclick="showServiceDetail('${service.id}')">
-                    <span class="icon"><i class="fas ${service.icon}"></i></span>
-                    <h3>${service.title}</h3>
-                    <p>${service.shortDesc}</p>
-                    <span class="learn-more">Learn More →</span>
-                </div>
-            `;
-        }
-
-        function renderServiceDetail(service) {
-            const featuresHtml = service.features.map(f => `<li><i class="fas fa-check-circle"></i> ${f}</li>`).join('');
-            return `
-                <div class="page" id="page-${service.id}">
-                    <section class="service-detail">
-                        <div class="container">
-                            <div class="back-link" onclick="showPage('services')">
-                                <i class="fas fa-arrow-left"></i> Back to Services
-                            </div>
-                            <div class="detail-header">
-                                <div class="detail-icon"><i class="fas ${service.icon}"></i></div>
-                                <h1 class="detail-title">${service.title} <span>Services</span></h1>
-                            </div>
-                            <div class="detail-content">
-                                <div class="detail-text">
-                                    <p>${service.fullDesc}</p>
-                                    <h4 style="color:#f0e6d0; margin-top:30px; margin-bottom:15px;">Key Features</h4>
-                                    <ul>${featuresHtml}</ul>
-                                </div>
-                                <div class="detail-sidebar">
-                                    <h4>Get Started</h4>
-                                    <p>Ready to get started with ${service.title}? Contact us today for a free consultation.</p>
-                                    <button class="btn btn-primary" onclick="showPage('contact')">Contact Us</button>
-                                    <br><br>
-                                    <a href="https://wa.me/919840185429" target="_blank" class="btn btn-gold" style="text-align:center; display:block;">
-                                        <i class="fab fa-whatsapp"></i> Chat on WhatsApp
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </section>
-                </div>
-            `;
-        }
-
-        // ----- Page Navigation -----
-        function showPage(pageId) {
-            // Hide all pages
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            
-            // Show target page
-            const target = document.getElementById(`page-${pageId}`);
-            if (target) {
-                target.classList.add('active');
-            }
-            
-            // Scroll to top
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function showServiceDetail(serviceId) {
-            // Check if detail page exists, if not create it
-            let detailPage = document.getElementById(`page-${serviceId}`);
-            if (!detailPage) {
-                const service = services.find(s => s.id === serviceId);
-                if (service) {
-                    const container = document.querySelector('.container');
-                    const tempDiv = document.createElement('div');
-                    tempDiv.innerHTML = renderServiceDetail(service);
-                    const newPage = tempDiv.firstElementChild;
-                    container.insertBefore(newPage, document.getElementById('global-cta'));
-                    detailPage = newPage;
-                }
-            }
-            
-            // Hide all pages and show detail
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            if (detailPage) {
-                detailPage.classList.add('active');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
-
-        // ----- Initialize -----
-        document.addEventListener('DOMContentLoaded', function() {
-            // Render home services (first 6)
-            const homeGrid = document.getElementById('home-services-grid');
-            if (homeGrid) {
-                homeGrid.innerHTML = services.slice(0, 6).map((s, i) => renderServiceCard(s, i)).join('');
-            }
-            
-            // Render all services
-            const allGrid = document.getElementById('all-services-grid');
-            if (allGrid) {
-                allGrid.innerHTML = services.map((s, i) => renderServiceCard(s, i)).join('');
-            }
-            
-            // Make nav links work with showPage
-            document.querySelectorAll('.nav-link').forEach(link => {
-                link.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    const pageId = this.getAttribute('onclick').match(/'([^']+)'/)[1];
-                    showPage(pageId);
-                });
-            });
-        });
-
-        // Expose functions globally
-        window.showPage = showPage;
-        window.showServiceDetail = showServiceDetail;
-    </script>
+<!-- ===== கீழ் பகுதி. எல்லா பக்கத்திலும் ஒரே மாதிரி இருக்கணும் ===== -->
+<footer data-shared="footer">
+  <div class="f1">
+    <img src="images/logo-white.svg" alt="DoSimple Digital Services" width="220" height="71" loading="lazy">
+    <p>Websites, online stores, marketing, CCTV and IT services for growing businesses.</p>
+    <p><a data-l="tel" data-d="phone" href="tel:+919840185429">+91 98401 85429</a><br><a data-l="mail" data-d="email" href="mailto:info@dosimple.in">info@dosimple.in</a><br><span data-d="address">Coimbatore, Tamil Nadu</span></p>
+    <p class="soc"><a href="https://www.instagram.com/dosimple.in/" target="_blank" rel="me noopener">Instagram</a><a href="https://www.linkedin.com/company/dosimple-digital-service/" target="_blank" rel="me noopener">LinkedIn</a></p>
+  </div>
+  <div><p class="fh">Build and sell</p><ul><li><a href="website-development.html">Website development</a></li><li><a href="branding-logo.html">Brand name and logo</a></li><li><a href="domain-email-hosting.html">Domain, hosting and email</a></li><li><a href="website-maintenance.html">Website care and redesign</a></li><li><a href="ecommerce-websites.html">E-commerce websites</a></li><li><a href="amazon-flipkart-support.html">Amazon and Flipkart support</a></li></ul></div>
+  <div><p class="fh">Get found</p><ul><li><a href="seo-geo.html">SEO and GEO</a></li><li><a href="social-media-marketing.html">Social media marketing</a></li><li><a href="google-facebook-ads.html">Google and Facebook ads</a></li><li><a href="email-marketing.html">Email marketing</a></li></ul></div>
+  <div><p class="fh">Protect</p><ul><li><a href="cctv-surveillance.html">CCTV and surveillance</a></li><li><a href="cyber-security.html">Cyber security</a></li><li><a href="system-support.html">System support</a></li><li><a href="backup-solutions.html">Backup solutions</a></li></ul></div>
+  <div><p class="fh">Advice and people</p><ul><li><a href="startup-consulting.html">Startup consulting</a></li><li><a href="hire-freelancers.html">Hire freelancers</a></li><li><a href="start-online-business.html">Start an online business</a></li><li><a href="online-classes.html">Online classes and tutors</a></li><li><a href="home-business.html">Boutiques and home stores</a></li><li><a href="food-brands.html">Food and home-made products</a></li><li><a href="manufacturing.html">Machine shops and job work</a></li></ul></div>
+  <p class="end">© 2027 DoSimple Digital Services. Way to simple. <a href="privacy.html">Privacy</a></p>
+</footer>
+<div class="bar" data-shared="bar"><a data-l="tel" href="tel:+919840185429">Call</a><a class="w" data-l="wa" href="https://wa.me/919840185429">WhatsApp</a></div>
+<script src="site.js"></script>
 </body>
 </html>
