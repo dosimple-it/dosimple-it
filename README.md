@@ -39,6 +39,20 @@ DoSimple-Editor.html-ல் இந்த ஃபோல்டரை திறந�
 விலையை மாத்தினால் index.html, plans.html, website-development.html, ecommerce-websites.html,
 start-online-business.html, llms.txt எல்லாத்திலும் மாத்துங்க.
 
+## 3D முகப்பு
+
+`3d/office.js` தான் கேமரா நகர்வு. படம் `images/office.webp`, ஆழம் `images/office-depth.png`.
+இந்த ரெண்டும் ஒண்ணுக்கொண்ணு பொருந்தணும், அதனால் படத்தை மட்டும் மாத்த வேண்டாம்.
+laptop screen, cards-ல் இருக்கிற எழுத்து index.html-ல் இருக்கு, Editor-ல் மாத்தலாம்.
+3D ஓடாத போனில் அதே படம் சாதாரணமா வரும். Editor-ல் 3D ஓடாது, படமா தெரியும்.
+
+## உள்ளூர் SEO, நீங்க பண்ண வேண்டியது
+
+1. Google Business Profile: "Service areas"-ல் Kinathukadavu, Pollachi, Negamam, Coimbatore, Palakkad சேருங்க.
+2. வேலை முடிஞ்ச ஒவ்வொரு கஸ்டமர்கிட்டயும் Google review கேளுங்க.
+3. Search Console-ல் sitemap.xml-ஐ மறுபடி submit பண்ணுங்க.
+4. Bing Webmaster Tools-லயும் sitemap கொடுங்க. சில AI தேடல்கள் Bing-ஐ பயன்படுத்துது.
+
 ## போட்டோக்கள்
 
 எல்லாம் உண்மையான போட்டோ, Unsplash-ல் இருந்து. Unsplash License-ல் வணிகத்துக்கு இலவசம்.

@@ -203,3 +203,67 @@ footer li a { display: inline-block; padding: 5px 0; text-decoration: none; line
 }
 @media print { header, .cta, .bar, footer { display: none; } }
 img[src$="cctv-factory.webp"] { object-position: 3% 50%; }
+
+/* ===== 3D முகப்பு ===== */
+main { overflow-x: clip; }
+main > .cine { position: relative; padding: 0; background: #1b1917; }
+.shot { position: relative; }
+.view img { display: block; width: 100%; height: auto; }
+.low { display: flex; flex-wrap: wrap; gap: 20px 60px; align-items: center; justify-content: space-between; padding: 28px max(20px, calc((100vw - 1280px) / 2)); background: var(--ink); color: #fff; }
+.low > p:first-child { flex: 1 1 380px; max-width: 34em; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.4; }
+.lapnav, .local, .lapimg { display: none; }
+.lap { padding: 60px max(20px, calc((100vw - 1280px) / 2)); background: var(--yellow); color: var(--ink); }
+.laptext { display: grid; gap: 22px; justify-items: start; } .laptext h1 { font-weight: 800; } .laptext em { font-style: normal; } .laptext p { font-size: 24px; }
+.lapgo { padding: 16px 28px; background: var(--ink); color: #fff; border-radius: 0 18px 0 0; font-weight: 600; text-decoration: none; }
+.cap { display: none; }
+.glass { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 18px; padding: 40px max(20px, calc((100vw - 1280px) / 2)); }
+.gl { --f: 26px; --a: 1; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--a) * 18px); padding: 26px; border: 2px solid rgb(255 255 255 / .85); border-radius: 18px; background: rgb(255 255 255 / .86); color: #1b1b1d; text-decoration: none; }
+.gt { display: flex; align-items: center; gap: calc(var(--f) * .75); } .gt svg { flex: none; width: calc(var(--f) * 2.1); height: calc(var(--f) * 2.1); fill: #1b1b1d; }
+.gt b { padding-left: calc(var(--f) * .8); border-left: 2px solid rgb(27 27 29 / .65); font-size: var(--f); font-weight: 600; line-height: 1.18; letter-spacing: -.015em; }
+.gp { font-size: 19px; line-height: 1.45; }
+
+.cine.live { height: 620vh; }
+.live .shot { position: sticky; top: 84px; height: calc(100vh - 84px); height: calc(100svh - 84px); overflow: hidden; perspective: 1300px; perspective-origin: 50% 45%; }
+.live .view { position: absolute; inset: 0 0 auto; overflow: hidden; }
+.live .view img { position: absolute; left: 0; top: 0; width: 1672px; height: 941px; max-width: none; transform-origin: 0 0; }
+.live canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; } .live .on canvas { opacity: 1; }
+.live .lap { position: absolute; left: 0; top: 0; padding: 0; overflow: hidden; transform-origin: 0 0; background: #e8f0fb; backface-visibility: hidden; }
+.live .lapnav { position: absolute; z-index: 2; inset: 0 auto auto 0; display: flex; align-items: center; gap: 42px; width: 1560px; height: 150px; padding: 0 78px 0 72px; background: #fbfcff; font-size: 29px; font-weight: 500; } .lapnav img { margin-right: auto; }
+.live .lapimg { position: absolute; display: block; max-width: none; left: 534px; top: 150px; width: 1276px; height: 850px; object-fit: cover; }
+.live .lap::before { content: ""; position: absolute; z-index: 1; inset: 0 auto 0 0; width: 1560px; background: linear-gradient(90deg, #e8f0fb 35%, rgb(232 240 251 / 0) 72%); }
+.live .laptext { position: absolute; z-index: 2; left: 72px; top: 280px; display: block; }
+.live .laptext h1 { font-size: 120px; line-height: .95; letter-spacing: -.04em; white-space: nowrap; } .live .laptext em { color: #f0a500; }
+.live .laptext p { margin: 36px 0 50px; font-size: 42px; white-space: nowrap; }
+.live .lapgo { display: inline-block; padding: 26px 50px; border-radius: 0 37px 0 0; background: var(--yellow); color: var(--ink); font-size: 37px; }
+.live .laptext .local { display: block; margin: 40px 0 0; font-size: 30px; }
+.live .cap { position: absolute; display: block; left: 0; right: 0; top: clamp(44px, 11vh, 120px); padding: 0 20px; text-align: center; color: #fff; pointer-events: none; opacity: 0; } .cap h2 { font-size: clamp(38px, 6vw, 92px); font-weight: 800; letter-spacing: -.045em; }
+.live .glass { position: absolute; inset: 0; display: block; padding: 0; transform-style: preserve-3d; pointer-events: none; }
+.live .gl { position: absolute; left: 0; top: 0; overflow: hidden; padding: 0 calc(var(--f) * .95); visibility: hidden; border-radius: calc(14px + var(--a) * 8px); background: rgb(255 255 255 / calc(.50 + var(--a) * .30)); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3); box-shadow: 0 24px 60px rgb(0 0 0 / .22), inset 0 1px 0 #fff; }
+.live .gl.flat { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(255 255 255 / .84); }
+.live .gp { height: calc(var(--a) * 84px); opacity: calc(var(--a) * 2 - 1); }
+.live .gl:hover { background: rgb(255 255 255 / .95); }
+.live .low { position: absolute; inset: auto 0 0; padding-block: 74px 24px; background: linear-gradient(transparent, rgb(18 14 10 / .86) 62%); opacity: 0; }
+@media (max-width: 800px) {
+  .cine.live { height: 540vh; }
+  .live .shot { top: 72px; height: calc(100svh - 72px - 58px); }
+  .live .low { display: grid; align-content: center; justify-content: stretch; gap: 16px; padding: 12px 20px; background: #1b1917; } .live .low > p:first-child { font-size: 20px; } .live .low .btn { min-height: 50px; padding: 8px 20px; } .live .low .row { gap: 10px; }
+  .live .cap { top: 26px; } .cap h2 { font-size: 44px; }
+  .live .gl { gap: calc(var(--a) * 8px); } .live .gp { height: calc(var(--a) * 46px); font-size: 16px; }
+  .live .lapimg { top: 1000px; left: 0; width: 905px; height: 1000px; } .live .lap::before { background: none; }
+}
+
+/* கீழே வரும்போது 3D-ஆக எழும்புவது */
+@supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) {
+  @keyframes rise3d { from { opacity: 0; transform: perspective(1100px) translateY(90px) rotateX(-24deg) scale(.94); } to { opacity: 1; transform: none; } }
+  .tiles a, .work a, .plans article, .cine ~ * .towns a, .cine ~ .path li { animation: rise3d linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; transform-origin: 50% 100%; }
+  @keyframes drift { from { object-position: 3% 35%; scale: 1.14; } to { object-position: 3% 65%; scale: 1; } }
+  .cam { overflow: hidden; } .cam > img { animation: drift linear both; animation-timeline: view(); }
+} }
+.towns { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 34px 22px; margin-top: 44px; }
+.towns a { display: grid; gap: 8px; align-content: start; padding-top: 18px; border-top: 3px solid var(--ink); text-decoration: none; }
+.towns a:hover h3 { text-decoration: underline; text-decoration-color: var(--yellow); text-decoration-thickness: 4px; text-underline-offset: 6px; }
+.near { display: flex; flex-wrap: wrap; gap: 6px 26px; margin-top: 28px; font: 700 clamp(22px, 2.2vw, 30px)/1.25 var(--head); letter-spacing: -.025em; }
+.end .areas { display: block; margin-bottom: 10px; }
+:lang(ta) { letter-spacing: 0; } :lang(ta) h1, :lang(ta) h2, :lang(ta) h3 { letter-spacing: -.01em; line-height: 1.22; font-family: "League Spartan", "Noto Sans Tamil", "Nirmala UI", "Tamil Sangam MN", sans-serif; } :lang(ta) h1 { font-size: clamp(34px, 4.8vw, 66px); } :lang(ta) h2 { font-size: clamp(29px, 3.3vw, 44px); }
+@media (max-width: 1180px) and (min-width: 1081px) { #nav { gap: 13px; font-size: 16px; } }
+@media (min-width: 900px) { :lang(ta) .how .towns { grid-template-columns: repeat(3, 1fr); } }
